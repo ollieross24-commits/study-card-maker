@@ -1,0 +1,17 @@
+{
+  "name": "study-card-maker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Offline study cards: worked example first, then the practice question",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "start": "node test/serve.mjs",
+    "test": "node --test test/*.test.js",
+    "test:e2e": "playwright test --trace off",
+    "screenshots": "node scripts/screenshots.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0"
+  }
+}

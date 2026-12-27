@@ -1,0 +1,7 @@
+node_modules/
+test-results/
+playwright-report/
+.env*
+# app backups hold your own notes
+study-cards-backup-*.json
+study-cards-damaged-data*.txt
