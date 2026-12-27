@@ -145,3 +145,17 @@ test('keyboard only, no sideways scroll on a narrow screen, works offline', asyn
   await nav(page, 'Cards');
   await expect(page.locator('#draft-list li')).toHaveCount(1);
 });
+
+test('returning to the tab on a new day shows the cards now due', async ({ page }) => {
+  await page.clock.install({ time: new Date('2026-03-10T12:00') });
+  await page.reload();
+  await newCard(page, { example: 'e', question: 'q?', answer: 'a' });
+  await nav(page, 'Study');
+  await press(page, 'Show the practice question');
+  await press(page, 'Show the answer');
+  await press(page, 'Got it');
+  await expect(page.locator('#due-count')).toContainText('Nothing left for today');
+  await page.clock.setSystemTime(new Date('2026-03-12T12:00'));
+  await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+  await expect(page.locator('#due-count')).toHaveText('1 card left for today.');
+});

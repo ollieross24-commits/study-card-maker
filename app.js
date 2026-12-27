@@ -157,7 +157,9 @@ function cardItem(c) {
       button('Delete', `Delete card: ${nameOf(c)}`, `delete:${c.id}`, () => remove(c.id), 'quiet')));
 }
 
+let renderedOn = today();
 function render() {
+  renderedOn = today();
   const active = document.activeElement?.dataset?.focus;
   const ready = state.cards.filter((c) => c.ready);
   const drafts = state.cards.filter((c) => !c.ready);
